@@ -1,0 +1,7 @@
+{
+  "name": "nl-hypotheek-max",
+  "year": 2026,
+  "baseline": {
+    "docs/WEBAPP-RULES.md": "eb421871b2ea17d30f5441a0218520b150d0761cee88c3a540ea54851e652ea8"
+  }
+}

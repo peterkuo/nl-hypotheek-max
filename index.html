@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#f5f3ec">
+  <meta name="description" content="NL Max Mortgage & NHG — Dutch Nibud maximum mortgage estimator with 100% dual income, NHG guarantee ceiling, energy label extra room, and DUO student loan impact.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="NL Max Mortgage & NHG">
+  <meta property="og:description" content="Estimate Dutch Nibud max mortgage offline with dual income, NHG ceiling check, energy label bonus, and DUO student loan impact.">
+  <title>NL Max Mortgage & NHG</title>
+  <!-- web:head -->
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/app-192.png">
+  <link rel="apple-touch-icon" href="./icons/app-180.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./version.js"></script>
+  <script defer src="./locales.js"></script>
+  <script defer src="./calc.js"></script>
+  <script defer src="./app.js"></script>
+  <script defer src="./site.js"></script>
+  <script defer src="./download.js"></script>
+  <script defer src="./versions.js"></script>
+  <!-- /web:head -->
+</head>
+<body>
+  <main>
+    <header class="topbar">
+      <div class="brand">
+        <div class="title-row">
+          <strong id="appTitle">NL Max Mortgage &amp; NHG</strong>
+          <span class="region-badge" data-text="regionBadge">NL Only</span>
+        </div>
+        <span class="ver-wrap" dir="ltr">
+          <small id="version"></small>
+          <small class="beta-tag">· Beta</small>
+          <small class="byline">by TaiOne</small>
+        </span>
+      </div>
+      <div class="top-actions">
+        <select id="language" aria-label="Language"></select>
+        <button id="help" type="button" aria-label="Help" aria-haspopup="dialog">?</button>
+      </div>
+    </header>
+
+    <section class="card hero-card" aria-live="polite">
+      <div class="hero-head">
+        <span class="label" data-text="heroLabel">Estimated max mortgage</span>
+        <span id="nhgPill" class="status-pill" data-status="eligible">NHG Eligible</span>
+      </div>
+      <div class="hero-metric">
+        <output id="maxMortgageValue" dir="ltr">€0</output>
+        <span id="grossMultiple" class="sub-metric"></span>
+      </div>
+      <div class="hero-foot">
+        <span id="nhgDetailLabel" class="muted"></span>
+        <strong id="nhgDetailValue" class="num" dir="ltr">€0</strong>
+      </div>
+      <div class="year-pills" role="group" aria-label="Norm year">
+        <span class="year-label" data-text="ruleYearLabel">Norm year</span>
+        <div class="pill-row">
+          <button type="button" class="pill-sm" data-year="2025">2025</button>
+          <button type="button" class="pill-sm" data-year="2026">2026</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card controls-card">
+      <div class="section-head">
+        <span id="householdNote" class="muted"></span>
+      </div>
+
+      <div class="num-grid">
+        <div class="field">
+          <label for="income1" class="label" data-text="income1Label">Primary gross income (€/yr)</label>
+          <div class="stepper">
+            <button id="income1Down" type="button" aria-label="-5000">−5k</button>
+            <input id="income1" type="number" inputmode="numeric" min="0" max="500000" step="1000" value="58000">
+            <button id="income1Up" type="button" aria-label="+5000">+5k</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="income2" class="label" data-text="income2Label">Partner gross income (€/yr)</label>
+          <div class="stepper">
+            <button id="income2Down" type="button" aria-label="-5000">−5k</button>
+            <input id="income2" type="number" inputmode="numeric" min="0" max="500000" step="1000" value="32000">
+            <button id="income2Up" type="button" aria-label="+5000">+5k</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="num-grid">
+        <div class="field">
+          <label for="rate" class="label" data-text="rateLabel">Mortgage test rate (%)</label>
+          <div class="stepper">
+            <button id="rateDown" type="button" aria-label="-0.1%">−0.1</button>
+            <input id="rate" type="number" inputmode="decimal" min="1.5" max="8.0" step="0.1" value="3.8">
+            <button id="rateUp" type="button" aria-label="+0.1%">+0.1</button>
+          </div>
+          <div class="pill-row rate-presets" role="group" aria-label="Rate presets">
+            <button type="button" class="pill-sm" data-rate="3.3">3.3%</button>
+            <button type="button" class="pill-sm" data-rate="3.8">3.8%</button>
+            <button type="button" class="pill-sm" data-rate="4.2">4.2%</button>
+            <button type="button" class="pill-sm" data-rate="5.0">5.0%</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="duo" class="label" data-text="duoLabel">DUO student loan (€/mo)</label>
+          <div class="stepper">
+            <button id="duoDown" type="button" aria-label="-25">−25</button>
+            <input id="duo" type="number" inputmode="numeric" min="0" max="2000" step="5" value="0">
+            <button id="duoUp" type="button" aria-label="+25">+25</button>
+          </div>
+          <small id="duoNote" class="muted num"></small>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="label" data-text="energyLabelTitle">Property energy label</span>
+        <div class="energy-grid" role="group" aria-label="Energy label">
+          <button type="button" class="energy-btn" data-energy="EFG">
+            <strong>E–G</strong>
+            <small class="num">+€0</small>
+          </button>
+          <button type="button" class="energy-btn" data-energy="CD">
+            <strong>C / D</strong>
+            <small class="num">+€5k</small>
+          </button>
+          <button type="button" class="energy-btn" data-energy="AB">
+            <strong>A / B</strong>
+            <small class="num">+€10k</small>
+          </button>
+          <button type="button" class="energy-btn" data-energy="A12">
+            <strong>A+ / A++</strong>
+            <small class="num">+€20k</small>
+          </button>
+          <button type="button" class="energy-btn" data-energy="A3">
+            <strong>A+++</strong>
+            <small class="num">+€25k</small>
+          </button>
+          <button type="button" class="energy-btn" data-energy="A4">
+            <strong>A++++</strong>
+            <small class="num">+€30k</small>
+          </button>
+          <button type="button" class="energy-btn" data-energy="A4G">
+            <strong>A++++ EPG</strong>
+            <small class="num">+€40k</small>
+          </button>
+        </div>
+      </div>
+
+      <label class="ebv-row" for="ebvCheck">
+        <input id="ebvCheck" type="checkbox">
+        <span class="ebv-copy">
+          <strong data-text="ebvToggle">Include extra energy-saving budget (EBV)</strong>
+          <small id="ebvSub" class="muted num"></small>
+        </span>
+      </label>
+    </section>
+
+    <section class="card chart-card">
+      <div class="chart-head">
+        <h2 class="chart-title" data-text="chartTitle">Borrowing Capacity vs. NHG Ceiling</h2>
+        <div class="legend" dir="ltr">
+          <span class="leg-item"><i class="swatch swatch-base"></i><span data-text="chartLegendBase">Income base</span></span>
+          <span class="leg-item"><i class="swatch swatch-bonus"></i><span data-text="chartLegendBonus">Energy + Single</span></span>
+          <span class="leg-item"><i class="swatch swatch-duo"></i><span data-text="chartLegendDuo">DUO impact</span></span>
+          <span class="leg-item"><i class="swatch swatch-nhg"></i><span data-text="chartLegendNhg">NHG ceiling</span></span>
+        </div>
+      </div>
+
+      <div class="svg-wrap">
+        <svg id="mortgageSvg" viewBox="0 0 640 168" role="img" aria-label="Mortgage capacity and NHG ceiling chart"></svg>
+      </div>
+
+      <div class="breakdown-grid">
+        <div class="bd-cell">
+          <span id="bdBaseLabel">Base (Nibud)</span>
+          <strong id="bdBase" class="num" dir="ltr">€0</strong>
+        </div>
+        <div class="bd-cell">
+          <span data-text="bdExtrasLabel">Energy + Single</span>
+          <strong id="bdExtras" class="num accent-text" dir="ltr">+€0</strong>
+        </div>
+        <div class="bd-cell">
+          <span data-text="bdDuoLabel">DUO impact</span>
+          <strong id="bdDuo" class="num danger-text" dir="ltr">€0</strong>
+        </div>
+        <div class="bd-cell">
+          <span data-text="bdMonthlyLabel">Est. gross / mo</span>
+          <strong id="bdMonthly" class="num" dir="ltr">€0</strong>
+        </div>
+      </div>
+
+      <div class="action-row">
+        <button id="share" type="button" class="btn-primary">
+          <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
+          <span data-text="share">Share result</span>
+        </button>
+        <button id="copySummary" type="button" class="btn-secondary">
+          <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span data-text="copySummary">Copy breakdown</span>
+        </button>
+        <button id="resetBtn" type="button" class="btn-ghost" data-text="reset">Reset</button>
+      </div>
+      <p id="disclaimerShort" class="disclaimer" data-text="disclaimerShort"></p>
+    </section>
+  </main>
+
+  <dialog aria-labelledby="guide">
+    <form method="dialog">
+      <h2 id="guide" data-text="help">Help &amp; Rules</h2>
+      <button id="close" aria-label="Close">×</button>
+    </form>
+
+    <section class="help-section">
+      <h3 data-text="regionHeading">Applicable Region, Sources &amp; Disclaimer</h3>
+      <p data-text="regionNotice"></p>
+      <h3 data-text="ebvHelpHeading">NHG &amp; Energy-Saving Budget (EBV)</h3>
+      <p data-text="ebvHelpNote"></p>
+    </section>
+
+    <!-- web:install -->
+    <button id="update" type="button" data-text="checkUpdate" hidden>Check for updates and install</button>
+    <p data-text="browserUpdates"></p>
+    <span id="updateStatus" role="status"></span>
+    <a id="offline" href="./offline.html" download="nl-hypotheek-max.html">
+      <span data-text="download">Download offline HTML</span> <small dir="ltr">Ctrl+S · ⌘S</small>
+    </a>
+    <p data-text="downloadHelp"></p>
+    <details id="versions">
+      <summary data-text="pastTitle">Version history</summary>
+      <div class="current-version"><span data-text="pastCurrent">Current version</span> <bdi id="activeVersion" dir="ltr"></bdi></div>
+      <p data-text="pastHint"></p>
+      <p id="versionNotice" role="status" hidden></p>
+      <ul id="pastVersions"></ul>
+      <button id="allVersions" type="button" data-text="pastAll" hidden>Show all versions</button>
+    </details>
+    <h3>iPhone / iPad</h3>
+    <p data-text="installApple"></p>
+    <h3>Android</h3>
+    <p data-text="installAndroid"></p>
+    <!-- /web:install -->
+
+    <footer>
+      <p data-text="author"></p>
+      <div class="footer-links">
+        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">More apps by TaiOne ↗</a>
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=nl-hypotheek-max&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Report issue / suggestion / wish</a>
+        <a href="./LICENSE" dir="ltr">© 2026 TaiOne · MIT License</a>
+      </div>
+    </footer>
+  </dialog>
+
+  <div id="toast" popover="manual" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button id="undoBtn" type="button" hidden data-text="undo">Undo</button>
+  </div>
+</body>
+</html>
