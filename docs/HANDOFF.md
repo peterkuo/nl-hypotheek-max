@@ -49,3 +49,11 @@ node C:\projects\webApp\webapp-kit\tools\stability-smoke.mjs nl-hypotheek-max
 ## 已知限制與下一步
 - Nibud 財務負擔比（woonquote）依官方級距錨點雙線性插值校準，與個別銀行針對固定利率 <10 年強制 5.0% *toetsrente* 或特殊津貼認定可能略有差距。
 - 待「GH 發布員」統一建倉與上線；轉正式版（移除 `Beta`）前需補齊全 18 語系 UI 翻譯與 5 角色黑盒假人驗貨（Persona QA）。
+
+## GitHub 發布紀錄（GH 發布員）
+- **發布時間**：2026-12-26T21:41:32.374Z
+- **GitHub 儲存庫**：https://github.com/peterkuo/nl-hypotheek-max（Public，分支 `main`）
+- **Pages 來源**：`main` 根目錄（`/`）
+- **正式網址**：https://peterkuo.github.io/nl-hypotheek-max/
+- **發布版號**：v001
+- **公關佇列**：已透過 `publish-app.mjs nl-hypotheek-max --sync --queue` 投遞至 `webApps` 待合批收錄。
