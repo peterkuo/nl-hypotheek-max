@@ -1,22 +1,29 @@
 {
-  "name": "NL Max Mortgage & NHG",
-  "short_name": "NL Mortgage",
-  "lang": "en",
-  "start_url": "./",
+  "name": "NL Max Mortgage & NHG (Netherlands)",
+  "short_name": "NL Hypotheek & NHG",
+  "description": "Calculate Netherlands 2026 mortgage limits (TRHK & NHG): €470,000 NHG ceiling (€498,200 with 6% energy-saving measures), 0.4% borgtochtprovisie, 100%/106% LTV cap, and 2026 energy-label extra borrowing (€0–€40,000) offline.",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f5f3ec",
-  "theme_color": "#f5f3ec",
+  "background_color": "#f7f7f4",
+  "theme_color": "#c2410c",
   "icons": [
+    {
+      "src": "./icons/app-180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
     {
       "src": "./icons/app-192.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
     },
     {
       "src": "./icons/app-512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ]
 }

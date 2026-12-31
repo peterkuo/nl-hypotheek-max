@@ -1,0 +1,217 @@
+{
+  "amount": {
+    "digits": 2,
+    "decimal": ".",
+    "group": ",",
+    "allowGrouping": false,
+    "allowSpaceGrouping": false,
+    "signed": false,
+    "empty": null,
+    "zero": null,
+    "grouped": [
+      "400,000.00",
+      null
+    ],
+    "min": "1",
+    "max": "1000000000",
+    "extra": [
+      [
+        "0.01",
+        1
+      ],
+      [
+        "400000",
+        40000000
+      ],
+      [
+        "470000.00",
+        47000000
+      ],
+      [
+        "498200.00",
+        49820000
+      ],
+      [
+        "-1.00",
+        null
+      ],
+      [
+        "400000.123",
+        null
+      ]
+    ],
+    "basis": "NL-EUR-MORTGAGE: Strict positive EUR property/loan parser (2 decimal places / cents, ungrouped, unsigned)"
+  },
+  "fields": {
+    "propertyValueField": {
+      "field": "propertyValueEur",
+      "outputId": "maxLtvEur",
+      "evaluationDate": "2026-06-01",
+      "valid": [
+        "470000.00",
+        47000000
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "0",
+          null
+        ],
+        [
+          "0.00",
+          null
+        ],
+        [
+          "-100.00",
+          null
+        ],
+        [
+          "400,000.00",
+          null
+        ],
+        [
+          "400000.123",
+          null
+        ],
+        [
+          "10000000.01",
+          null
+        ]
+      ],
+      "basis": "Market/appraisal value (woningwaarde) in EUR (> 0.00, up to 10,000,000.00, ungrouped, <=2dp)"
+    },
+    "loanAmountField": {
+      "field": "loanAmountEur",
+      "outputId": "nhgFeeEur",
+      "evaluationDate": "2026-06-01",
+      "valid": [
+        "400000.00",
+        160000
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "-0.01",
+          null
+        ],
+        [
+          "400,000.00",
+          null
+        ],
+        [
+          "400000.123",
+          null
+        ],
+        [
+          "10600000.01",
+          null
+        ]
+      ],
+      "basis": "Requested mortgage amount in EUR (0.00..10,600,000.00, ungrouped, <=2dp)"
+    },
+    "withEnergyMeasuresField": {
+      "field": "withEnergyMeasures",
+      "outputId": "nhgLimitEur",
+      "evaluationDate": "2026-06-01",
+      "valid": [
+        "true",
+        49820000
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "yes",
+          null
+        ],
+        [
+          "1",
+          null
+        ],
+        [
+          "TRUE",
+          null
+        ]
+      ],
+      "basis": "Energy-saving measures (EBV) boolean enum ('false' | 'true')"
+    },
+    "energyLabelField": {
+      "field": "energyLabel",
+      "outputId": "labelBonusEur",
+      "evaluationDate": "2026-06-01",
+      "valid": [
+        "A+++",
+        2500000
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "A",
+          null
+        ],
+        [
+          "A++",
+          null
+        ],
+        [
+          "G",
+          null
+        ],
+        [
+          "A5",
+          null
+        ]
+      ],
+      "basis": "2026 TRHK Energielabel enum (EFG, CD, AB, A+A++, A+++, A++++, A++++_EPG)"
+    }
+  },
+  "boundaries": {
+    "nhgPropertyCapCliff": {
+      "field": "propertyValueEur",
+      "outputId": "nhgEligible",
+      "evaluationDate": "2026-06-01",
+      "before": [
+        "469999.99",
+        true
+      ],
+      "at": [
+        "470000.00",
+        true
+      ],
+      "after": [
+        "470000.01",
+        false
+      ],
+      "basis": "2026 NHG property value ceiling €470,000.00: properties above €470,000.00 are ineligible for NHG"
+    },
+    "nhgStandardLoanCliff": {
+      "field": "loanAmountEur",
+      "outputId": "nhgEligible",
+      "evaluationDate": "2026-06-01",
+      "before": [
+        "469999.99",
+        true
+      ],
+      "at": [
+        "470000.00",
+        true
+      ],
+      "after": [
+        "470000.01",
+        false
+      ],
+      "basis": "2026 standard NHG mortgage ceiling €470,000.00 without energy-saving measures"
+    }
+  }
+}

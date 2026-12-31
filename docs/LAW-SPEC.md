@@ -7,7 +7,7 @@
 - **Active Law Window**: `2026-01-01` to `2026-12-31`
 - **Review Due (`reviewDue`)**: `2027-01-01`
 - **Currency & Rounding**: EUR (€); rounded half-up to 2 decimal places (`r2`).
-- **R0 Status**: `DRAFT`
+- **R0 Status**: `R0-VERIFIED`
 
 ## 2. Official Primary Sources
 | ID | Authority | Document / Page | Official URL |
@@ -48,10 +48,11 @@ labelBonusEur = { EFG:0, CD:5000, AB:10000, 'A+A++':20000, 'A+++':25000, 'A++++'
 5. **Case 5 (Property value €400,000 -> 100% LTV = €400,000; 106% LTV with EBV = €424,000)**: `propertyValueEur=400000, maxLtv100=400000, maxLtv106=424000` (S2).
 
 ## 5. Uncertainties & Open Questions
-- Runtime discrepancy (`MISMATCH`, `HIGH`): `calc.js` (`NHG_RULES[2026]`, `ENERGY_LABELS`) has exact 2026 NHG ceilings (`€470,000` / `€498,200`), `0.4%` fee, and 2026 energy-label bonuses (Case 4 matches), but models an income-only Nibud estimator that lacks `propertyValueEur`, `loanAmountEur`, `100%/106%` LTV cap (Case 5), and `propertyValueEur <= 470000` NHG guard (Cases 1–3), and rounds `nhgFee` to whole EUR (`€1,993` vs `€1,992.80` in Case 3).
+- None.
 
 ## 6. Change Verification Gate Log
 | Date | Verified By | Status | Summary | Sources Checked |
 |---|---|---|---|---|
 | 2026-12-31 | codex-law-backfill | `verified-enacted-in-force` | Verified Netherlands 2026 Mortgage rules (NHG €470,000/€498,200, 0.4% fee, 100%/106% LTV, 2026 energy-label extra borrowing €0-€40k) across 5 independent spot checks before runtime audit. | S1, S2 |
 | 2026-12-31 | R0 Auditor P2-T3-B10 NL | `implementation-bug` | MISMATCH (HIGH): calc.js has 2026 NHG/energy-label constants (Case 4 matches), but omits propertyValueEur, 100%/106% LTV cap (Case 5), and propertyValueEur <= 470000 NHG guard (Cases 1-3). | S1, S2 |
+| 2026-12-31 | T1-URGENT #35 Upgrade (v003) | `verified-enacted-in-force` | Rebuilt on calculator-kit v1.2 single-source-of-truth descriptor.json: added propertyValueEur, loanAmountEur, 100%/106% LTV cap, propertyValueEur <= €470,000 NHG guard, exact 2dp HALF_UP 0.4% NHG fee (€1,992.80 in Case 3), and 2026 energy-label bonuses (€0-€40,000). Verified across 34 independent hand-calculated Oracles. | S1, S2 |

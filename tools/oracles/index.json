@@ -1,0 +1,1107 @@
+{
+  "schemaVersion": "1.0.0",
+  "appId": "nl-hypotheek-max",
+  "r230Probes": {
+    "amount": {
+      "digits": 2,
+      "decimal": ".",
+      "group": ",",
+      "allowGrouping": false,
+      "allowSpaceGrouping": false,
+      "signed": false,
+      "empty": null,
+      "zero": null,
+      "grouped": [
+        "400,000.00",
+        null
+      ],
+      "min": "1",
+      "max": "1000000000",
+      "extra": [
+        [
+          "0.01",
+          1
+        ],
+        [
+          "400000",
+          40000000
+        ],
+        [
+          "470000.00",
+          47000000
+        ],
+        [
+          "498200.00",
+          49820000
+        ],
+        [
+          "-1.00",
+          null
+        ],
+        [
+          "400000.123",
+          null
+        ]
+      ],
+      "basis": "NL-EUR-MORTGAGE: Strict positive EUR property/loan parser (2 decimal places / cents, ungrouped, unsigned)"
+    },
+    "fields": {
+      "propertyValueField": {
+        "field": "propertyValueEur",
+        "outputId": "maxLtvEur",
+        "evaluationDate": "2026-06-01",
+        "valid": [
+          "470000.00",
+          47000000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "0",
+            null
+          ],
+          [
+            "0.00",
+            null
+          ],
+          [
+            "-100.00",
+            null
+          ],
+          [
+            "400,000.00",
+            null
+          ],
+          [
+            "400000.123",
+            null
+          ],
+          [
+            "10000000.01",
+            null
+          ]
+        ],
+        "basis": "Market/appraisal value (woningwaarde) in EUR (> 0.00, up to 10,000,000.00, ungrouped, <=2dp)"
+      },
+      "loanAmountField": {
+        "field": "loanAmountEur",
+        "outputId": "nhgFeeEur",
+        "evaluationDate": "2026-06-01",
+        "valid": [
+          "400000.00",
+          160000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-0.01",
+            null
+          ],
+          [
+            "400,000.00",
+            null
+          ],
+          [
+            "400000.123",
+            null
+          ],
+          [
+            "10600000.01",
+            null
+          ]
+        ],
+        "basis": "Requested mortgage amount in EUR (0.00..10,600,000.00, ungrouped, <=2dp)"
+      },
+      "withEnergyMeasuresField": {
+        "field": "withEnergyMeasures",
+        "outputId": "nhgLimitEur",
+        "evaluationDate": "2026-06-01",
+        "valid": [
+          "true",
+          49820000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "yes",
+            null
+          ],
+          [
+            "1",
+            null
+          ],
+          [
+            "TRUE",
+            null
+          ]
+        ],
+        "basis": "Energy-saving measures (EBV) boolean enum ('false' | 'true')"
+      },
+      "energyLabelField": {
+        "field": "energyLabel",
+        "outputId": "labelBonusEur",
+        "evaluationDate": "2026-06-01",
+        "valid": [
+          "A+++",
+          2500000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "A",
+            null
+          ],
+          [
+            "A++",
+            null
+          ],
+          [
+            "G",
+            null
+          ],
+          [
+            "A5",
+            null
+          ]
+        ],
+        "basis": "2026 TRHK Energielabel enum (EFG, CD, AB, A+A++, A+++, A++++, A++++_EPG)"
+      }
+    },
+    "boundaries": {
+      "nhgPropertyCapCliff": {
+        "field": "propertyValueEur",
+        "outputId": "nhgEligible",
+        "evaluationDate": "2026-06-01",
+        "before": [
+          "469999.99",
+          true
+        ],
+        "at": [
+          "470000.00",
+          true
+        ],
+        "after": [
+          "470000.01",
+          false
+        ],
+        "basis": "2026 NHG property value ceiling €470,000.00: properties above €470,000.00 are ineligible for NHG"
+      },
+      "nhgStandardLoanCliff": {
+        "field": "loanAmountEur",
+        "outputId": "nhgEligible",
+        "evaluationDate": "2026-06-01",
+        "before": [
+          "469999.99",
+          true
+        ],
+        "at": [
+          "470000.00",
+          true
+        ],
+        "after": [
+          "470000.01",
+          false
+        ],
+        "basis": "2026 standard NHG mortgage ceiling €470,000.00 without energy-saving measures"
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "O01",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "nl-nhg-trhk-2026",
+      "input": {
+        "propertyValueEur": "400000.00",
+        "loanAmountEur": "400000.00",
+        "withEnergyMeasures": "false",
+        "energyLabel": "AB"
+      },
+      "expected": {
+        "nhgLimitEur": 47000000,
+        "maxLtvEur": 40000000,
+        "ebvLtvAddonEur": 0,
+        "ltvCapPctBps": 10000,
+        "ltvRatioBps": 10000,
+        "ltvWithinCap": true,
+        "ltvExcessEur": 0,
+        "nhgEligible": true,
+        "nhgFeeEur": 160000,
+        "nhgHeadroomEur": 7000000,
+        "nhgExcessEur": 0,
+        "propertyExceedsNhgBase": false,
+        "labelBonusEur": 1000000
+      },
+      "sourceRefs": [
+        "https://www.nhg.nl/consument/wat-is-nhg/voorwaarden-en-normen/"
+      ],
+      "derivation": [
+        "Default: €400k home, €400k loan, no EBV, label A/B — €400k standard purchase: 100% LTV, NHG eligible, 0.4% fee €1,600.00, A/B bonus €10,000"
+      ]
+    },
+    {
+      "id": "O02",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "nl-nhg-trhk-2026",
+      "input": {
+        "propertyValueEur": "470000.00",
+        "loanAmountEur": "470000.00",
+        "withEnergyMeasures": "false",
+        "energyLabel": "AB"
+      },
+      "expected": {
+        "nhgLimitEur": 47000000,
+        "maxLtvEur": 47000000,
+        "ltvWithinCap": true,
+        "nhgEligible": true,
+        "nhgFeeEur": 188000,
+        "nhgHeadroomEur": 0,
+        "propertyExceedsNhgBase": false
+      },
+      "sourceRefs": [
+        "https://www.nhg.nl/consument/wat-is-nhg/voorwaarden-en-normen/"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 1: Exact €470,000 standard purchase -> NHG eligible, fee €1,880.00 — 470000 * 0.004 = €1,880.00 exact"
+      ]
+    },
+    {
+      "id": "O03",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "nl-nhg-trhk-2026",
+      "input": {
+        "propertyValueEur": "475000.00",
+        "loanAmountEur": "475000.00",
+        "withEnergyMeasures": "false",
+        "energyLabel": "AB"
+      },
+      "expected": {
+        "nhgLimitEur": 47000000,
+        "maxLtvEur": 47500000,
+        "ltvWithinCap": true,
+        "nhgEligible": false,
+        "nhgFeeEur": 0,
+        "nhgHeadroomEur": 0,
+        "nhgExcessEur": 500000,
+        "propertyExceedsNhgBase": true
+      },
+      "sourceRefs": [
+        "https://www.nhg.nl/consument/wat-is-nhg/voorwaarden-en-normen/"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 2: Standard purchase €475,000 -> exceeds 2026 €470k NHG cap -> ineligible — €475k > €470k NHG cap -> ineligible, €0 fee"
+      ]
+    },
+    {
+      "id": "O04",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "nl-nhg-trhk-2026",
+      "input": {
+        "propertyValueEur": "470000.00",
+        "loanAmountEur": "498200.00",
+        "withEnergyMeasures": "true",
+        "energyLabel": "AB"
+      },
+      "expected": {
+        "nhgLimitEur": 49820000,
+        "maxLtvEur": 49820000,
+        "ebvLtvAddonEur": 2820000,
+        "ltvCapPctBps": 10600,
+        "ltvRatioBps": 10600,
+        "ltvWithinCap": true,
+        "nhgEligible": true,
+        "nhgFeeEur": 199280,
+        "nhgHeadroomEur": 0,
+        "propertyExceedsNhgBase": false
+      },
+      "sourceRefs": [
+        "https://www.nhg.nl/consument/wat-is-nhg/voorwaarden-en-normen/"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 3: €470k home + 6% EBV = €498,200 loan -> NHG eligible, fee €1,992.80 — 498200 * 0.004 = €1,992.80 exact (2dp HALF_UP)"
+      ]
+    },
+    {
+      "id": "O05",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "nl-nhg-trhk-2026",
+      "input": {
+        "propertyValueEur": "400000.00",
+        "loanAmountEur": "400000.00",
+        "withEnergyMeasures": "false",
+        "energyLabel": "A+++"
+      },
+      "expected": {
+        "labelBonusEur": 2500000
+      },
+      "sourceRefs": [
+        "https://www.nhg.nl/consument/wat-is-nhg/voorwaarden-en-normen/"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 4a: 2026 Energy label A+++ -> €25,000 extra borrowing — 2026 TRHK A+++ bonus lowered from €30k (2025) to €25,000"
+      ]
+    },
+    {
+      "id": "O06",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "nl-nhg-trhk-2026",
+      "input": {
+        "propertyValueEur": "400000.00",
+        "loanAmountEur": "400000.00",
+        "withEnergyMeasures": "false",
+        "energyLabel": "A++++"
+      },
+      "expected": {
+        "labelBonusEur": 3000000
+      },
+      "sourceRefs": [
+        "https://www.nhg.nl/consument/wat-is-nhg/voorwaarden-en-normen/"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 4b: 2026 Energy label A++++ -> €30,000 extra borrowing — 2026 TRHK A++++ bonus lowered from €40k (2025) to €30,000"
+      ]
+    },
+    {
+      "id": "O07",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "nl-nhg-trhk-2026",
+      "input": {
+        "propertyValueEur": "400000.00",
+        "loanAmountEur": "400000.00",
+        "withEnergyMeasures": "false",
+        "energyLabel": "A++++_EPG"
+      },
+      "expected": {
+        "labelBonusEur": 4000000
+      },
+      "sourceRefs": [
+        "https://www.nhg.nl/consument/wat-is-nhg/voorwaarden-en-normen/"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 4c: 2026 Energy label A++++ with 10y EPG -> €40,000 extra borrowing — 2026 TRHK A++++ EPG bonus lowered from €50k (2025) to €40,000"
+      ]
+    },
+    {
+      "id": "O08",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "nl-nhg-trhk-2026",
+      "input": {
+        "propertyValueEur": "400000.00",
+        "loanAmountEur": "400000.00",
+        "withEnergyMeasures": "false",
+        "energyLabel": "AB"
+      },
+      "expected": {
+        "maxLtvEur": 40000000,
+        "ebvLtvAddonEur": 0,
+        "ltvCapPctBps": 10000,
+        "ltvWithinCap": true
+      },
+      "sourceRefs": [
+        "https://www.nhg.nl/consument/wat-is-nhg/voorwaarden-en-normen/"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 5a: €400,000 home -> 100% LTV = €400,000 — 100% LTV on €400k = €400,000"
+      ]
+    },
+    {
+      "id": "O09",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "nl-nhg-trhk-2026",
+      "input": {
+        "propertyValueEur": "400000.00",
+        "loanAmountEur": "424000.00",
+        "withEnergyMeasures": "true",
+        "energyLabel": "AB"
+      },
+      "expected": {
+        "nhgLimitEur": 49820000,
+        "maxLtvEur": 42400000,
+        "ebvLtvAddonEur": 2400000,
+        "ltvCapPctBps": 10600,
+        "ltvRatioBps": 10600,
+        "ltvWithinCap": true,
+        "nhgEligible": true,
+        "nhgFeeEur": 169600
+      },
+      "sourceRefs": [
+        "https://www.nhg.nl/consument/wat-is-nhg/voorwaarden-en-normen/"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 5b: €400,000 home + 6% EBV -> 106% LTV = €424,000 — 106% LTV on €400k = €424,000; 0.4% NHG fee = €1,696.00"
+      ]
+    },
+    {
+      "id": "O10",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "nl-nhg-trhk-2026",
+      "input": {
+        "propertyValueEur": "400000.00",
+        "loanAmountEur": "400000.00",
+        "withEnergyMeasures": "false",
+        "energyLabel": "EFG"
+      },
+      "expected": {
+        "labelBonusEur": 0
+      },
+      "sourceRefs": [
+        "https://www.nhg.nl/consument/wat-is-nhg/voorwaarden-en-normen/"
+      ],
+      "derivation": [
+        "Energy label E/F/G -> €0 extra borrowing — 2026 TRHK E/F/G bonus €0"
+      ]
+    },
+    {
+      "id": "O11",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "nl-nhg-trhk-2026",
+      "input": {
+        "propertyValueEur": "400000.00",
+        "loanAmountEur": "400000.00",
+        "withEnergyMeasures": "false",
+        "energyLabel": "CD"
+      },
+      "expected": {
+        "labelBonusEur": 500000
+      },
+      "sourceRefs": [
+        "https://www.nhg.nl/consument/wat-is-nhg/voorwaarden-en-normen/"
+      ],
+      "derivation": [
+        "Energy label C/D -> €5,000 extra borrowing — 2026 TRHK C/D bonus €5,000"
+      ]
+    },
+    {
+      "id": "O12",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "nl-nhg-trhk-2026",
+      "input": {
+        "propertyValueEur": "400000.00",
+        "loanAmountEur": "400000.00",
+        "withEnergyMeasures": "false",
+        "energyLabel": "A+A++"
+      },
+      "expected": {
+        "labelBonusEur": 2000000
+      },
+      "sourceRefs": [
+        "https://www.nhg.nl/consument/wat-is-nhg/voorwaarden-en-normen/"
+      ],
+      "derivation": [
+        "Energy label A+/A++ -> €20,000 extra borrowing — 2026 TRHK A+/A++ bonus €20,000"
+      ]
+    },
+    {
+      "id": "O13",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "nl-nhg-trhk-2026",
+      "input": {
+        "propertyValueEur": "469999.99",
+        "loanAmountEur": "469999.99",
+        "withEnergyMeasures": "false",
+        "energyLabel": "AB"
+      },
+      "expected": {
+        "nhgEligible": true,
+        "nhgFeeEur": 188000,
+        "propertyExceedsNhgBase": false,
+        "nhgHeadroomEur": 1
+      },
+      "sourceRefs": [
+        "https://www.nhg.nl/consument/wat-is-nhg/voorwaarden-en-normen/"
+      ],
+      "derivation": [
+        "NHG PROPERTY CLIFF BELOW: €469,999.99 home & loan -> NHG eligible — 1 cent below €470k cap; 469999.99 * 0.004 = 1879.99996 -> €1,880.00"
+      ]
+    },
+    {
+      "id": "O14",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "nl-nhg-trhk-2026",
+      "input": {
+        "propertyValueEur": "470000.01",
+        "loanAmountEur": "450000.00",
+        "withEnergyMeasures": "false",
+        "energyLabel": "AB"
+      },
+      "expected": {
+        "nhgEligible": false,
+        "nhgFeeEur": 0,
+        "propertyExceedsNhgBase": true,
+        "nhgHeadroomEur": 0,
+        "nhgExcessEur": 0
+      },
+      "sourceRefs": [
+        "https://www.nhg.nl/consument/wat-is-nhg/voorwaarden-en-normen/"
+      ],
+      "derivation": [
+        "NHG PROPERTY CLIFF ABOVE: €470,000.01 home with €450,000 loan -> NHG ineligible — Property exceeds €470k NHG cap even though loan is €450k -> ineligible"
+      ]
+    },
+    {
+      "id": "O15",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "nl-nhg-trhk-2026",
+      "input": {
+        "propertyValueEur": "470000.01",
+        "loanAmountEur": "498200.00",
+        "withEnergyMeasures": "true",
+        "energyLabel": "AB"
+      },
+      "expected": {
+        "nhgEligible": false,
+        "nhgFeeEur": 0,
+        "propertyExceedsNhgBase": true,
+        "maxLtvEur": 49820001,
+        "ltvWithinCap": true
+      },
+      "sourceRefs": [
+        "https://www.nhg.nl/consument/wat-is-nhg/voorwaarden-en-normen/"
+      ],
+      "derivation": [
+        "NHG PROPERTY CLIFF ABOVE + EBV: €470,000.01 home, €498,200 loan, EBV -> NHG ineligible — Property > €470k disqualifies NHG even with EBV"
+      ]
+    },
+    {
+      "id": "O16",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "nl-nhg-trhk-2026",
+      "input": {
+        "propertyValueEur": "470000.00",
+        "loanAmountEur": "469999.99",
+        "withEnergyMeasures": "false",
+        "energyLabel": "AB"
+      },
+      "expected": {
+        "nhgEligible": true,
+        "nhgFeeEur": 188000,
+        "nhgHeadroomEur": 1,
+        "nhgExcessEur": 0
+      },
+      "sourceRefs": [
+        "https://www.nhg.nl/consument/wat-is-nhg/voorwaarden-en-normen/"
+      ],
+      "derivation": [
+        "NHG STANDARD LOAN CLIFF BELOW: €470k home, €469,999.99 loan -> eligible, €0.01 headroom — 1 cent below €470k standard NHG loan ceiling"
+      ]
+    },
+    {
+      "id": "O17",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "nl-nhg-trhk-2026",
+      "input": {
+        "propertyValueEur": "470000.00",
+        "loanAmountEur": "470000.01",
+        "withEnergyMeasures": "false",
+        "energyLabel": "AB"
+      },
+      "expected": {
+        "nhgEligible": false,
+        "nhgFeeEur": 0,
+        "nhgHeadroomEur": 0,
+        "nhgExcessEur": 1,
+        "ltvWithinCap": false,
+        "ltvExcessEur": 1
+      },
+      "sourceRefs": [
+        "https://www.nhg.nl/consument/wat-is-nhg/voorwaarden-en-normen/"
+      ],
+      "derivation": [
+        "NHG STANDARD LOAN CLIFF ABOVE: €470k home, €470,000.01 loan, no EBV -> ineligible — 1 cent above €470k standard NHG ceiling without EBV"
+      ]
+    },
+    {
+      "id": "O18",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "nl-nhg-trhk-2026",
+      "input": {
+        "propertyValueEur": "470000.00",
+        "loanAmountEur": "498199.99",
+        "withEnergyMeasures": "true",
+        "energyLabel": "AB"
+      },
+      "expected": {
+        "nhgEligible": true,
+        "nhgFeeEur": 199280,
+        "nhgHeadroomEur": 1,
+        "nhgExcessEur": 0,
+        "ltvWithinCap": true
+      },
+      "sourceRefs": [
+        "https://www.nhg.nl/consument/wat-is-nhg/voorwaarden-en-normen/"
+      ],
+      "derivation": [
+        "NHG EBV LOAN CLIFF BELOW: €470k home, €498,199.99 loan, EBV -> eligible, €0.01 headroom — 1 cent below €498,200 EBV NHG ceiling"
+      ]
+    },
+    {
+      "id": "O19",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "nl-nhg-trhk-2026",
+      "input": {
+        "propertyValueEur": "470000.00",
+        "loanAmountEur": "498200.01",
+        "withEnergyMeasures": "true",
+        "energyLabel": "AB"
+      },
+      "expected": {
+        "nhgEligible": false,
+        "nhgFeeEur": 0,
+        "nhgHeadroomEur": 0,
+        "nhgExcessEur": 1,
+        "ltvWithinCap": false,
+        "ltvExcessEur": 1
+      },
+      "sourceRefs": [
+        "https://www.nhg.nl/consument/wat-is-nhg/voorwaarden-en-normen/"
+      ],
+      "derivation": [
+        "NHG EBV LOAN CLIFF ABOVE: €470k home, €498,200.01 loan, EBV -> ineligible — 1 cent above €498,200 EBV NHG ceiling"
+      ]
+    },
+    {
+      "id": "O20",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "nl-nhg-trhk-2026",
+      "input": {
+        "propertyValueEur": "350000.00",
+        "loanAmountEur": "349999.99",
+        "withEnergyMeasures": "false",
+        "energyLabel": "AB"
+      },
+      "expected": {
+        "maxLtvEur": 35000000,
+        "ltvWithinCap": true,
+        "ltvExcessEur": 0,
+        "nhgEligible": true,
+        "nhgFeeEur": 140000
+      },
+      "sourceRefs": [
+        "https://www.nhg.nl/consument/wat-is-nhg/voorwaarden-en-normen/"
+      ],
+      "derivation": [
+        "LTV 100% CLIFF BELOW: €350k home, €349,999.99 loan -> within LTV — 1 cent below 100% LTV cap"
+      ]
+    },
+    {
+      "id": "O21",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "nl-nhg-trhk-2026",
+      "input": {
+        "propertyValueEur": "350000.00",
+        "loanAmountEur": "350000.01",
+        "withEnergyMeasures": "false",
+        "energyLabel": "AB"
+      },
+      "expected": {
+        "maxLtvEur": 35000000,
+        "ltvWithinCap": false,
+        "ltvExcessEur": 1,
+        "nhgEligible": true,
+        "nhgFeeEur": 140000
+      },
+      "sourceRefs": [
+        "https://www.nhg.nl/consument/wat-is-nhg/voorwaarden-en-normen/"
+      ],
+      "derivation": [
+        "LTV 100% CLIFF ABOVE: €350k home, €350,000.01 loan -> exceeds 100% LTV by €0.01 — 1 cent above 100% LTV cap"
+      ]
+    },
+    {
+      "id": "O22",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "nl-nhg-trhk-2026",
+      "input": {
+        "propertyValueEur": "350000.00",
+        "loanAmountEur": "370999.99",
+        "withEnergyMeasures": "true",
+        "energyLabel": "AB"
+      },
+      "expected": {
+        "maxLtvEur": 37100000,
+        "ebvLtvAddonEur": 2100000,
+        "ltvWithinCap": true,
+        "ltvExcessEur": 0,
+        "nhgEligible": true,
+        "nhgFeeEur": 148400
+      },
+      "sourceRefs": [
+        "https://www.nhg.nl/consument/wat-is-nhg/voorwaarden-en-normen/"
+      ],
+      "derivation": [
+        "LTV 106% CLIFF BELOW: €350k home, €370,999.99 loan, EBV -> within 106% LTV — 1 cent below 106% LTV (€371,000)"
+      ]
+    },
+    {
+      "id": "O23",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "nl-nhg-trhk-2026",
+      "input": {
+        "propertyValueEur": "350000.00",
+        "loanAmountEur": "371000.01",
+        "withEnergyMeasures": "true",
+        "energyLabel": "AB"
+      },
+      "expected": {
+        "maxLtvEur": 37100000,
+        "ltvWithinCap": false,
+        "ltvExcessEur": 1,
+        "nhgEligible": true,
+        "nhgFeeEur": 148400
+      },
+      "sourceRefs": [
+        "https://www.nhg.nl/consument/wat-is-nhg/voorwaarden-en-normen/"
+      ],
+      "derivation": [
+        "LTV 106% CLIFF ABOVE: €350k home, €371,000.01 loan, EBV -> exceeds 106% LTV by €0.01 — 1 cent above 106% LTV (€371,000)"
+      ]
+    },
+    {
+      "id": "O24",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "nl-nhg-trhk-2026",
+      "input": {
+        "propertyValueEur": "400000.00",
+        "loanAmountEur": "0.00",
+        "withEnergyMeasures": "false",
+        "energyLabel": "AB"
+      },
+      "expected": {
+        "nhgEligible": true,
+        "nhgFeeEur": 0,
+        "nhgHeadroomEur": 47000000,
+        "ltvRatioBps": 0,
+        "ltvWithinCap": true
+      },
+      "sourceRefs": [
+        "https://www.nhg.nl/consument/wat-is-nhg/voorwaarden-en-normen/"
+      ],
+      "derivation": [
+        "ZERO LOAN (CASH BUYER): €400k home, €0 loan -> €0 NHG fee, 0% LTV — Zero mortgage requested -> €0 fee and 0.00% LTV"
+      ]
+    },
+    {
+      "id": "O25",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "nl-nhg-trhk-2026",
+      "input": {
+        "propertyValueEur": "400000.00",
+        "loanAmountEur": "200000.00",
+        "withEnergyMeasures": "false",
+        "energyLabel": "AB"
+      },
+      "expected": {
+        "ltvRatioBps": 5000,
+        "ltvWithinCap": true,
+        "nhgEligible": true,
+        "nhgFeeEur": 80000,
+        "nhgHeadroomEur": 27000000
+      },
+      "sourceRefs": [
+        "https://www.nhg.nl/consument/wat-is-nhg/voorwaarden-en-normen/"
+      ],
+      "derivation": [
+        "LOW LTV 50%: €400k home, €200k loan -> 50% LTV, €800 NHG fee — 50% LTV; 200000 * 0.004 = €800.00"
+      ]
+    },
+    {
+      "id": "O26",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "nl-nhg-trhk-2026",
+      "input": {
+        "propertyValueEur": "275000.00",
+        "loanAmountEur": "275000.00",
+        "withEnergyMeasures": "false",
+        "energyLabel": "CD"
+      },
+      "expected": {
+        "maxLtvEur": 27500000,
+        "nhgEligible": true,
+        "nhgFeeEur": 110000,
+        "nhgHeadroomEur": 19500000,
+        "labelBonusEur": 500000
+      },
+      "sourceRefs": [
+        "https://www.nhg.nl/consument/wat-is-nhg/voorwaarden-en-normen/"
+      ],
+      "derivation": [
+        "STARTER APARTMENT: €275k home, €275k loan, label C/D -> €1,100 fee, +€5k bonus — Starter home with C/D label: €1,100 NHG fee, €5,000 label bonus"
+      ]
+    },
+    {
+      "id": "O27",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "nl-nhg-trhk-2026",
+      "input": {
+        "propertyValueEur": "275000.00",
+        "loanAmountEur": "291500.00",
+        "withEnergyMeasures": "true",
+        "energyLabel": "EFG"
+      },
+      "expected": {
+        "maxLtvEur": 29150000,
+        "ebvLtvAddonEur": 1650000,
+        "ltvRatioBps": 10600,
+        "ltvWithinCap": true,
+        "nhgEligible": true,
+        "nhgFeeEur": 116600,
+        "labelBonusEur": 0
+      },
+      "sourceRefs": [
+        "https://www.nhg.nl/consument/wat-is-nhg/voorwaarden-en-normen/"
+      ],
+      "derivation": [
+        "STARTER + EBV RENOVATION: €275k home, €291,500 loan, EBV, label E-G — €275k * 1.06 = €291,500; 0.4% NHG fee = €1,166.00; E-G label €0"
+      ]
+    },
+    {
+      "id": "O28",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "nl-nhg-trhk-2026",
+      "input": {
+        "propertyValueEur": "650000.00",
+        "loanAmountEur": "600000.00",
+        "withEnergyMeasures": "false",
+        "energyLabel": "A++++"
+      },
+      "expected": {
+        "maxLtvEur": 65000000,
+        "ltvRatioBps": 9231,
+        "ltvWithinCap": true,
+        "nhgEligible": false,
+        "nhgFeeEur": 0,
+        "propertyExceedsNhgBase": true,
+        "labelBonusEur": 3000000
+      },
+      "sourceRefs": [
+        "https://www.nhg.nl/consument/wat-is-nhg/voorwaarden-en-normen/"
+      ],
+      "derivation": [
+        "HIGH-VALUE HOME: €650k home, €600k loan, label A++++ -> non-NHG, +€30k bonus — €650k home non-NHG; 600/650 = 92.31% LTV; A++++ bonus €30,000"
+      ]
+    },
+    {
+      "id": "O29",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "nl-nhg-trhk-2026",
+      "input": {
+        "propertyValueEur": "800000.00",
+        "loanAmountEur": "848000.00",
+        "withEnergyMeasures": "true",
+        "energyLabel": "A++++_EPG"
+      },
+      "expected": {
+        "maxLtvEur": 84800000,
+        "ebvLtvAddonEur": 4800000,
+        "ltvRatioBps": 10600,
+        "ltvWithinCap": true,
+        "nhgEligible": false,
+        "nhgFeeEur": 0,
+        "labelBonusEur": 4000000
+      },
+      "sourceRefs": [
+        "https://www.nhg.nl/consument/wat-is-nhg/voorwaarden-en-normen/"
+      ],
+      "derivation": [
+        "HIGH-VALUE + EBV: €800k home, €848k loan, EBV, label A++++ EPG -> 106% LTV, +€40k bonus — €800k * 1.06 = €848k; non-NHG; A++++ EPG bonus €40,000"
+      ]
+    },
+    {
+      "id": "O30",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "nl-nhg-trhk-2026",
+      "input": {
+        "propertyValueEur": "300000.00",
+        "loanAmountEur": "123456.25",
+        "withEnergyMeasures": "false",
+        "energyLabel": "AB"
+      },
+      "expected": {
+        "nhgEligible": true,
+        "nhgFeeEur": 49383
+      },
+      "sourceRefs": [
+        "https://www.nhg.nl/consument/wat-is-nhg/voorwaarden-en-normen/"
+      ],
+      "derivation": [
+        "EXACT HALF_UP FEE ROUNDING: €300k home, €123,456.25 loan -> 0.4% = €493.825 -> €493.83 — 12345625 * 4 / 1000 = 49382.5 -> HALF_UP 49383 cents (€493.83)"
+      ]
+    },
+    {
+      "id": "O31",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "nl-nhg-trhk-2026",
+      "input": {
+        "propertyValueEur": "333333.25",
+        "loanAmountEur": "300000.00",
+        "withEnergyMeasures": "true",
+        "energyLabel": "AB"
+      },
+      "expected": {
+        "maxLtvEur": 35333325,
+        "ebvLtvAddonEur": 2000000,
+        "nhgEligible": true,
+        "nhgFeeEur": 120000
+      },
+      "sourceRefs": [
+        "https://www.nhg.nl/consument/wat-is-nhg/voorwaarden-en-normen/"
+      ],
+      "derivation": [
+        "EXACT HALF_UP LTV ROUNDING: €333,333.25 home + EBV -> 106% = €353,333.245 -> €353,333.25 — 33333325 * 10600 / 10000 = 35333324.5 -> HALF_UP 35333325 cents (€353,333.25)"
+      ]
+    },
+    {
+      "id": "O32",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "nl-nhg-trhk-2026",
+      "input": {
+        "propertyValueEur": "10000000.00",
+        "loanAmountEur": "10600000.00",
+        "withEnergyMeasures": "true",
+        "energyLabel": "A++++_EPG"
+      },
+      "expected": {
+        "maxLtvEur": 1060000000,
+        "ebvLtvAddonEur": 60000000,
+        "ltvWithinCap": true,
+        "nhgEligible": false,
+        "nhgFeeEur": 0,
+        "labelBonusEur": 4000000
+      },
+      "sourceRefs": [
+        "https://www.nhg.nl/consument/wat-is-nhg/voorwaarden-en-normen/"
+      ],
+      "derivation": [
+        "MAX BOUNDARY: €10,000,000 home, €10,600,000 loan, EBV, A++++ EPG — Max input boundary: 106% LTV = €10,600,000.00"
+      ]
+    },
+    {
+      "id": "O33",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-01-01",
+      "ruleVersion": "nl-nhg-trhk-2026",
+      "input": {
+        "propertyValueEur": "400000.00",
+        "loanAmountEur": "400000.00",
+        "withEnergyMeasures": "false",
+        "energyLabel": "AB"
+      },
+      "expected": {
+        "nhgLimitEur": 47000000,
+        "maxLtvEur": 40000000,
+        "nhgEligible": true,
+        "nhgFeeEur": 160000,
+        "labelBonusEur": 1000000
+      },
+      "sourceRefs": [
+        "https://www.nhg.nl/consument/wat-is-nhg/voorwaarden-en-normen/"
+      ],
+      "derivation": [
+        "WINDOW START 2026-01-01: Default €400k purchase — 2026 NHG & TRHK window start active"
+      ]
+    },
+    {
+      "id": "O34",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-12-31",
+      "ruleVersion": "nl-nhg-trhk-2026",
+      "input": {
+        "propertyValueEur": "400000.00",
+        "loanAmountEur": "400000.00",
+        "withEnergyMeasures": "false",
+        "energyLabel": "AB"
+      },
+      "expected": {
+        "nhgLimitEur": 47000000,
+        "maxLtvEur": 40000000,
+        "nhgEligible": true,
+        "nhgFeeEur": 160000,
+        "labelBonusEur": 1000000
+      },
+      "sourceRefs": [
+        "https://www.nhg.nl/consument/wat-is-nhg/voorwaarden-en-normen/"
+      ],
+      "derivation": [
+        "WINDOW END 2026-12-31: Default €400k purchase — 2026 NHG & TRHK window end active"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "shellVersion": "1.1.0-shell",
+  "slug": "nl-hypotheek-max",
+  "defaultLang": "nl",
+  "accent": "#c2410c",
+  "accentSoft": "#fff7ed",
+  "hashes": {
+    "calc-shell.js": "b0179bcbbbf1a5904df55312889423a5b1330aedc36fe9255d317654d29b877f",
+    "sw.js": "198acacfc44d2162800765bf0c04f1b5de3203988b948f3009d7eb73a27eeb70",
+    "site.js": "bff52667d18351213be179bb4f328457ceff696de1c5dd72e78427fbbedcca32",
+    "download.js": "34b1952191cc332d4d8de1ea7689bdfa677aae9a5670bea158f3576fe3b81ae7",
+    "style.css": "bf31b8cd5215eb910b5df20788e790e5ddafb2fcb02f2979db97b4fe51481658"
+  }
+}

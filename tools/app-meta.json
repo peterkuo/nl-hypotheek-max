@@ -1,0 +1,64 @@
+{
+  "slug": "nl-hypotheek-max",
+  "region": "NL",
+  "modelFamily": "M12",
+  "defaultLang": "nl",
+  "themeColor": "#c2410c",
+  "bgColor": "#f7f7f4",
+  "displayNameEn": "NL Max Mortgage & NHG (Netherlands)",
+  "displayNameZh": "荷蘭房貸上限與 NHG 估算",
+  "shortName": "NL Hypotheek & NHG",
+  "descriptionEn": "Calculate Netherlands 2026 mortgage limits (TRHK & NHG): €470,000 NHG ceiling (€498,200 with 6% energy-saving measures), 0.4% borgtochtprovisie, 100%/106% LTV cap, and 2026 energy-label extra borrowing (€0–€40,000) offline.",
+  "langs": ["nl", "en", "zh-TW"],
+  "presets": {
+    "std400k": {
+      "propertyValueEur": "400000.00",
+      "loanAmountEur": "400000.00",
+      "withEnergyMeasures": "false",
+      "energyLabel": "AB"
+    },
+    "nhg470k": {
+      "propertyValueEur": "470000.00",
+      "loanAmountEur": "470000.00",
+      "withEnergyMeasures": "false",
+      "energyLabel": "A+A++"
+    },
+    "ebv498k": {
+      "propertyValueEur": "470000.00",
+      "loanAmountEur": "498200.00",
+      "withEnergyMeasures": "true",
+      "energyLabel": "A+++"
+    },
+    "high650k": {
+      "propertyValueEur": "650000.00",
+      "loanAmountEur": "600000.00",
+      "withEnergyMeasures": "false",
+      "energyLabel": "A++++_EPG"
+    }
+  },
+  "directoryNames": {
+    "en": "NL Max Mortgage & NHG (Netherlands)",
+    "zh-TW": "荷蘭房貸上限與 NHG 估算",
+    "zh-CN": "荷兰房贷上限与 NHG 估算",
+    "ja": "オランダ住宅ローン上限・NHG計算",
+    "ko": "네덜란드 주택담보대출·NHG 계산기",
+    "es": "Hipoteca máxima y NHG (Países Bajos)",
+    "pt": "Hipoteca máxima e NHG (Países Baixos)",
+    "fr": "Prêt immobilier max et NHG (Pays-Bas)",
+    "de": "Max. Hypothek & NHG (Niederlande)",
+    "it": "Mutuo massimo e NHG (Paesi Bassi)",
+    "ru": "Макс. ипотека и NHG (Нидерланды)",
+    "tr": "Maks. Konut Kredisi ve NHG (Hollanda)",
+    "ar": "الحد الأقصى للرهن العقاري وNHG (هولندا)",
+    "hi": "नीदरलैंड अधिकतम मॉर्टगेज व NHG",
+    "bn": "নেদারল্যান্ডস সর্বোচ্চ মর্টগেজ ও NHG",
+    "id": "Batas KPR & NHG (Belanda)",
+    "vi": "Hạn mức vay nhà & NHG (Hà Lan)",
+    "th": "วงเงินกู้บ้านและ NHG (เนเธอร์แลนด์)"
+  },
+  "lawScopeZh": "荷蘭 2026 年 TRHK 與 NHG 房貸法定上限（NHG 上限 €470,000／含 6% 節能 €498,200、0.4% 保證手續費、100%/106% LTV 與能效標籤額外借貸空間 €0–€40,000）之桌機雙欄、手機觸控與 A4 列印",
+  "taskSummaryZh": "荷蘭 2026 房貸上限與 NHG 資格（€470k/€498.2k、0.4% 手續費、100%/106% LTV 與能效標籤加碼）即時試算、CSV 匯出與 A4 列印",
+  "phoneMinimumZh": "觸控目標 ≥ 44px，首屏即見 3 項核心 KPI 指標（最高 LTV、NHG 手續費、能效加碼）與完整明細",
+  "phoneReasonZh": "行動裝置快速核對荷蘭 2026 NHG 上限 €470k/€498.2k、0.4% 手續費、100%/106% LTV 與能效標籤加碼",
+  "desktopReasonZh": "桌面瀏覽器核對荷蘭 NHG 與 Rijksoverheid 2026 官方條文、試算明細並匯出 CSV 或列印 A4 存檔"
+}
