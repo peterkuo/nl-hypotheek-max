@@ -99,7 +99,8 @@ const messages = {
     clearCorruptOnly: 'Alleen beschadigde data wissen',
     resetInputsToo: 'Wissen en invoer resetten',
     clearFailedNotice: 'Wissen van browseropslag mislukt — probeer opnieuw.',
-    retryClear: 'Opnieuw wissen'
+    retryClear: 'Opnieuw wissen',
+    shareApp: "Deel deze app"
   },
   en: {
     title: 'NL Max Mortgage & NHG (2026)',
@@ -199,7 +200,8 @@ const messages = {
     clearCorruptOnly: 'Clear corrupt data only',
     resetInputsToo: 'Clear & reset inputs',
     clearFailedNotice: 'Failed to clear browser storage — please retry.',
-    retryClear: 'Retry clear'
+    retryClear: 'Retry clear',
+    shareApp: "Share this app"
   },
   'zh-TW': {
     title: '荷蘭房貸上限與 NHG 估算 (2026)',
@@ -299,7 +301,8 @@ const messages = {
     clearCorruptOnly: '僅清除損毀資料',
     resetInputsToo: '清除並重設輸入',
     clearFailedNotice: '清除瀏覽器儲存失敗 — 請重試。',
-    retryClear: '重試清除'
+    retryClear: '重試清除',
+    shareApp: "分享這個 App"
   }
 };
 

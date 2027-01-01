@@ -10,7 +10,7 @@
   <meta property="og:title" content="NL Hypotheek & NHG 2026">
   <meta property="og:description" content="Offline 2026 Netherlands mortgage & NHG calculator: €470k/€498.2k NHG ceilings, 0.4% fee, 100%/106% LTV cap, and 2026 energy-label borrowing bonuses.">
   <title>NL Hypotheek &amp; NHG 2026</title>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ygKk0kfOO4kMb8Lrw1f1tyJwpFjssZFhUEyEz9ff7rY=' 'sha256-fEA4snAjREu1SCzyfA6091ObnfSi3J8NGzXfpsqsGX0=' 'sha256-U7ua/l4b+vHYZNe3eYLVJKaG3QQRcmJ9ae159QWpm/A=' 'sha256-kbJT3jS6JZfoYqIceQNxvaJZbDXIPieonQOqI9PDEHU=' 'sha256-6Of5nJSVosmaPxFtRI4K9XdWNKH6gK8jBnX/bAUNSIo=' 'sha256-8b5QMqrbkq2zT5BwUjhKBpZ0uVxX6yQFOv5XCIvw8v0=' 'sha256-BMoe6K42qMGAprfjYbcnIWleK7yVVetcN4wbTGraOto='; style-src 'sha256-qMUNLXmlCHFzzvXUgXODHo3DkgaVKA5niZ9EMJ0yfAU='; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2nZo/F03oOyroxZzVbhkbNLxnE6PJE+xiRUr5cMzcX4=' 'sha256-agXu/xeMLcc9wOukRCCqVdQ9660FVABxc7C3pgFM2DI=' 'sha256-U7ua/l4b+vHYZNe3eYLVJKaG3QQRcmJ9ae159QWpm/A=' 'sha256-kbJT3jS6JZfoYqIceQNxvaJZbDXIPieonQOqI9PDEHU=' 'sha256-6Of5nJSVosmaPxFtRI4K9XdWNKH6gK8jBnX/bAUNSIo=' 'sha256-8b5QMqrbkq2zT5BwUjhKBpZ0uVxX6yQFOv5XCIvw8v0=' 'sha256-2YA7OxWpNo5q5HOGpu0xEHL4H51YPpLlV8M5PrtfHXY='; style-src 'sha256-qMUNLXmlCHFzzvXUgXODHo3DkgaVKA5niZ9EMJ0yfAU='; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="robots" content="noindex">
   <style>
 :root {
@@ -627,9 +627,10 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.</pre></details> · <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer">webApps</a></p>
     <p data-text="fixedVersion"></p>
-  </dialog>
+    <p class="help-share-row"><button type="button" id="helpShareApp" class="help-share-app" data-text="shareApp">Share this app</button></p>
+</dialog>
 <script>
-const RELEASE = 'v003';
+const RELEASE = 'v004';
 </script>
 <script>
 'use strict';
@@ -733,7 +734,8 @@ const messages = {
     clearCorruptOnly: 'Alleen beschadigde data wissen',
     resetInputsToo: 'Wissen en invoer resetten',
     clearFailedNotice: 'Wissen van browseropslag mislukt — probeer opnieuw.',
-    retryClear: 'Opnieuw wissen'
+    retryClear: 'Opnieuw wissen',
+    shareApp: "Deel deze app"
   },
   en: {
     title: 'NL Max Mortgage & NHG (2026)',
@@ -833,7 +835,8 @@ const messages = {
     clearCorruptOnly: 'Clear corrupt data only',
     resetInputsToo: 'Clear & reset inputs',
     clearFailedNotice: 'Failed to clear browser storage — please retry.',
-    retryClear: 'Retry clear'
+    retryClear: 'Retry clear',
+    shareApp: "Share this app"
   },
   'zh-TW': {
     title: '荷蘭房貸上限與 NHG 估算 (2026)',
@@ -933,7 +936,8 @@ const messages = {
     clearCorruptOnly: '僅清除損毀資料',
     resetInputsToo: '清除並重設輸入',
     clearFailedNotice: '清除瀏覽器儲存失敗 — 請重試。',
-    retryClear: '重試清除'
+    retryClear: '重試清除',
+    shareApp: "分享這個 App"
   }
 };
 
@@ -8477,6 +8481,20 @@ function mountCalculatorWorkbench(config) {
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
+})();
+
+;(() => {
+  const b = typeof document !== 'undefined' && document.getElementById('helpShareApp');
+  if (!b || b.dataset.boundShareApp) return;
+  b.dataset.boundShareApp = '1';
+  b.addEventListener('click', async () => {
+    const u = (location.protocol === 'http:' || location.protocol === 'https:') ? (location.origin + location.pathname) : location.href;
+    const title = document.title || '';
+    try {
+      if (navigator.share) { await navigator.share({ title, url: u }); return; }
+    } catch (e) { if (e && e.name === 'AbortError') return; }
+    try { await navigator.clipboard.writeText(u); } catch { window.prompt('URL', u); }
+  });
 })();
 </script>
 </body>
